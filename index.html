@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Portfolio</title>
+<meta name="description" content="Portfolio of Your Name, web developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+
+<aside class="sidebar" id="sidebar">
+  <img class="avatar" src="images/profile.webp" alt="Portrait of Your Name" width="400" height="533">
+  <h1 class="name">Your Name</h1>
+  <p class="role">I'm a <span id="rotator">Web Developer</span></p>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="social">
+    <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://instagram.com/yourusername" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</aside>
+
+<main>
+  <section id="home" class="hero">
+    <p class="hello">Hello, I'm</p>
+    <h2>Your Name.<br>I build fast, clear websites.</h2>
+    <p class="lead">Based in Pune, India. I design and develop responsive websites and apps that are easy to use and easy to maintain.</p>
+    <div class="actions">
+      <a class="btn" href="#projects">See my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+    <ul class="stats">
+      <li><strong>3+</strong> years of experience</li>
+      <li><strong>25+</strong> projects delivered</li>
+      <li><strong>15+</strong> happy clients</li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <h3>About me</h3>
+    <div class="about-grid">
+      <img src="images/about.webp" alt="Your Name looking over his shoulder at an evening cafe" loading="lazy" width="400" height="533">
+      <div>
+        <p>I'm a developer who cares about the small details: spacing, load time and code that the next person can read. I enjoy turning rough ideas into working products.</p>
+        <p>Outside work you'll find me exploring new cafes, taking photos and learning something new every week. Replace this text with your own story.</p>
+        <dl class="facts">
+          <div><dt>Name</dt><dd>Your Name</dd></div>
+          <div><dt>Location</dt><dd>Pune, Maharashtra</dd></div>
+          <div><dt>Email</dt><dd>you@example.com</dd></div>
+          <div><dt>Availability</dt><dd>Open to work</dd></div>
+        </dl>
+        <a class="btn" href="#" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <h3>Resume</h3>
+    <div class="cols">
+      <div>
+        <h4>Experience</h4>
+        <ol class="timeline">
+          <li><time>2024 - Present</time><strong>Frontend Developer</strong><span>Company Name</span><p>Build and maintain customer-facing web apps with React and TypeScript.</p></li>
+          <li><time>2022 - 2024</time><strong>Junior Web Developer</strong><span>Company Name</span><p>Delivered responsive websites for small businesses.</p></li>
+          <li><time>2021 - 2022</time><strong>Intern</strong><span>Company Name</span><p>Worked on UI fixes and learned the team's code review process.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h4>Education</h4>
+        <ol class="timeline">
+          <li><time>2018 - 2022</time><strong>B.E. Computer Engineering</strong><span>University Name</span><p>Graduated with a focus on web technologies.</p></li>
+          <li><time>2016 - 2018</time><strong>Higher Secondary</strong><span>College Name</span><p>Science stream.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h3>Skills</h3>
+    <div class="bars">
+      <div class="bar" data-level="90"><span>HTML &amp; CSS</span><i></i></div>
+      <div class="bar" data-level="85"><span>JavaScript</span><i></i></div>
+      <div class="bar" data-level="75"><span>React</span><i></i></div>
+      <div class="bar" data-level="65"><span>Node.js</span><i></i></div>
+      <div class="bar" data-level="70"><span>Git &amp; GitHub</span><i></i></div>
+      <div class="bar" data-level="60"><span>UI Design</span><i></i></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h3>Projects</h3>
+    <div class="cards">
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="thumb t1" aria-hidden="true">P1</div>
+        <h4>Project One</h4><p>Short line about what it does and the tools used.</p><span class="tags">HTML · CSS · JS</span>
+      </a>
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="thumb t2" aria-hidden="true">P2</div>
+        <h4>Project Two</h4><p>Short line about what it does and the tools used.</p><span class="tags">React · API</span>
+      </a>
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="thumb t3" aria-hidden="true">P3</div>
+        <h4>Project Three</h4><p>Short line about what it does and the tools used.</p><span class="tags">Node · MongoDB</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>Contact</h3>
+    <div class="cols">
+      <div>
+        <p>Have a project in mind or just want to say hi? Send a message and I'll reply within two days.</p>
+        <p class="direct"><a href="mailto:you@example.com">you@example.com</a><br><a href="tel:+910000000000">+91 00000 00000</a></p>
+      </div>
+      <form id="form" novalidate>
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>&copy; <span id="year"></span> Your Name. All rights reserved.</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
