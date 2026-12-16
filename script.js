@@ -21,20 +21,21 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => s && spy.observe(s));
 
-// Skill bars fill when they scroll into view
-const bars = document.querySelectorAll('.bar');
-const barObs = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.querySelector('i').style.setProperty('--w', entry.target.dataset.level + '%');
-      barObs.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.4 });
-bars.forEach(b => barObs.observe(b));
+// Show floating WhatsApp button only after scrolling past the banner (#home)
+const whatsappFloat = document.getElementById('whatsappFloat');
+const heroSection = document.getElementById('home');
+if (whatsappFloat && heroSection) {
+  const toggleWhatsApp = () => {
+    const heroBottom = heroSection.getBoundingClientRect().bottom;
+    whatsappFloat.classList.toggle('visible', heroBottom <= window.innerHeight * 0.25);
+  };
+  window.addEventListener('scroll', toggleWhatsApp, { passive: true });
+  window.addEventListener('resize', toggleWhatsApp, { passive: true });
+  toggleWhatsApp();
+}
 
-// Rotating role text (edit the list below)
-const roles = ['Web Developer', 'Frontend Engineer', 'UI Designer', 'Problem Solver'];
+// Rotating role text
+const roles = ['Web Developer', 'WordPress Developer', 'Problem Solver'];
 const rotator = document.getElementById('rotator');
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let i = 0;
@@ -44,24 +45,84 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, 2500);
 }
 
-// Contact form: opens the visitor's email app with the message filled in.
-// Change the address below to your own.
-const MY_EMAIL = 'you@example.com';
-const form = document.getElementById('form');
-const status = document.getElementById('status');
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const d = new FormData(form);
-  const name = d.get('name').trim(), email = d.get('email').trim(), message = d.get('message').trim();
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
-    status.textContent = 'Please fill in your name, a valid email and a message.';
-    return;
-  }
-  const subject = encodeURIComponent('Portfolio message from ' + name);
-  const body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
-  window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-  status.textContent = 'Opening your email app…';
-  form.reset();
-});
+// Mobile Projects Carousel
+const track = document.getElementById('projectsTrack');
+const prevBtn = document.getElementById('prevProject');
+const nextBtn = document.getElementById('nextProject');
+const dotsWrap = document.getElementById('projectDots');
 
+if (track && prevBtn && nextBtn && dotsWrap) {
+  const cards = [...track.children];
+  const dots = cards.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Go to project ${idx + 1}`);
+    dot.addEventListener('click', () => goToSlide(idx));
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  let activeIndex = 0;
+
+  function updateDots(index) {
+    activeIndex = index;
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === index));
+  }
+
+  function goToSlide(index) {
+    const wrapped = (index + cards.length) % cards.length;
+    const targetCard = cards[wrapped];
+    track.scrollTo({
+      left: targetCard.offsetLeft - track.offsetLeft,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+    updateDots(wrapped);
+  }
+
+  prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+  nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+  let scrollTimer;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const currentLeft = track.scrollLeft + track.offsetLeft;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      cards.forEach((card, idx) => {
+        const dist = Math.abs(card.offsetLeft - currentLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      updateDots(closestIdx);
+    }, 60);
+  }, { passive: true });
+}
+
+// Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Click the profile photo to view it larger
+const avatarBtn = document.getElementById('avatarBtn');
+const lightbox = document.getElementById('lightbox');
+const lbClose = document.getElementById('lbClose');
+function openLightbox() {
+  setMenu(false);
+  lightbox.hidden = false;
+  requestAnimationFrame(() => lightbox.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  lbClose.focus();
+}
+function closeLightbox() {
+  lightbox.classList.remove('show');
+  document.body.style.overflow = '';
+  setTimeout(() => { lightbox.hidden = true; }, 250);
+  avatarBtn.focus();
+}
+avatarBtn.addEventListener('click', openLightbox);
+lbClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
